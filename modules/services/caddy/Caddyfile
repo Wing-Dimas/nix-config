@@ -1,0 +1,48 @@
+:8080 {
+    bind 127.0.0.1
+
+    @nineRouter host 9router.wingdimas.my.id
+    @omniRoute host omniroute.wingdimas.my.id
+    @homepage host homepage.wingdimas.my.id
+    @immich host immich.wingdimas.my.id
+    @jellyfin host jellyfin.wingdimas.my.id
+    @music host music.wingdimas.my.id
+    @s3 host s3.wingdimas.my.id *.s3.wingdimas.my.id
+    @s3Admin host s3-admin.wingdimas.my.id
+
+    handle @nineRouter {
+        reverse_proxy 127.0.0.1:20128
+    }
+
+    handle @omniRoute {
+        reverse_proxy 127.0.0.1:20130
+    }
+
+    handle @homepage {
+        reverse_proxy 127.0.0.1:8082
+    }
+
+    handle @immich {
+        reverse_proxy 127.0.0.1:2283
+    }
+
+    handle @jellyfin {
+        reverse_proxy 127.0.0.1:8096
+    }
+
+    handle @music {
+        reverse_proxy 127.0.0.1:4533
+    }
+
+    handle @s3 {
+        reverse_proxy 127.0.0.1:3900
+    }
+
+    handle @s3Admin {
+        reverse_proxy 127.0.0.1:3909
+    }
+
+    handle {
+        respond "Not Found" 404
+    }
+}

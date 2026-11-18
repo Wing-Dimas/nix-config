@@ -1,0 +1,13 @@
+result
+result-*
+.direnv/
+*.swp
+*~
+.DS_Store
+
+# Prevent accidentally committing plain secrets
+*.env
+*.env.*
+*.secret
+*.key
+*.pem
