@@ -11,6 +11,8 @@ in
   inherit home;
 
   imports = [
+    ./age.nix
+    ./gitconfig.nix
     ../../dots/zsh
     ../../dots/tmux
     ../../dots/fastfetch

@@ -1,12 +1,32 @@
-{ ... }:
+{ config, lib, modulesPath, ... }:
 
 {
   imports = [
-    ./hardware-configuration.nix
+    (modulesPath + "/installer/scan/not-detected.nix")
+    ./homelab.nix
   ];
+
+  tg-notify.enable = true;
+  misc.motd.enable = true;
 
   # Hostname
   networking.hostName = "nix-server";
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  boot.initrd.availableKernelModules = [ "ehci_pci" "ahci" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci" ];
+  boot.kernelModules = [ "kvm-intel" ];
+
+  fileSystems."/" = {
+    device = "/dev/disk/by-uuid/24f303f3-7bad-4444-9f43-24b44f22bb4d";
+    fsType = "ext4";
+  };
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/2E83-5496";
+    fsType = "vfat";
+    options = [ "fmask=0077" "dmask=0077" ];
+  };
+  swapDevices = [ { device = "/dev/disk/by-uuid/20112d42-e847-498d-9cec-c46c8f719e65"; } ];
 
   # EFI Boot loader
   boot.loader.systemd-boot.enable = true;
@@ -30,26 +50,4 @@
     HandleLidSwitchDocked = "ignore";
   };
 
-  # Homepage Dashboard
-  homelab.services.homepage = {
-    enable = true;
-    misc = [
-      {
-        "9Router" = {
-          icon = "openwrt.svg";
-          description = "Router Web Interface";
-          href = "https://9router.wingdimas.my.id";
-          siteMonitor = "https://9router.wingdimas.my.id";
-        };
-      }
-      {
-        "AdGuard Home" = {
-          icon = "adguard-home.svg";
-          description = "Network-wide ad & tracker blocking DNS server";
-          href = "http://192.168.1.17:3000";
-          siteMonitor = "http://127.0.0.1:3000";
-        };
-      }
-    ];
-  };
 }

@@ -22,6 +22,11 @@
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    secrets = {
+      url = "git+ssh://git@github.com/Wing-Dimas/nix-private.git";
+      flake = false;
+    };
   };
 
   outputs =

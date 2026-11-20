@@ -13,6 +13,7 @@ let
       inherit (self) inputs;
     };
     home-manager.users.admin.imports = [
+      self.inputs.agenix.homeManagerModules.default
       ../../users/admin/dots.nix
     ]
     ++ extraImports;
@@ -33,17 +34,15 @@ in
             };
 
             modules = [
+              ../../homelab
+              ../../misc/agenix
+              ../../misc/tg-notify
               self.inputs.home-manager.nixosModules.home-manager
               self.inputs.agenix.nixosModules.default
               (./. + "/_common/default.nix")
               (./. + "/${name}/configuration.nix")
               ../../users/admin
-              ../../services
-              ../../containers/podman.nix
-              ../../networking/tailscale.nix
-              ../../misc/tg-notify
-              ../../misc/motd
-              (homeManagerCfg true [ ])
+              (homeManagerCfg false [ ])
             ];
           }
         )

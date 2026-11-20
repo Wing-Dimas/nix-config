@@ -109,12 +109,6 @@ in
   };
 
   config = lib.mkIf cfg.enable {
-    age.secrets."tg-notify.env" = {
-      file = ../../../secrets/tg-notify.env.age;
-      mode = "0440";
-      group = "wheel";
-    };
-
     systemd.services."tg-notify@" = {
       description = "Send a Telegram notification on service failure";
       serviceConfig = {

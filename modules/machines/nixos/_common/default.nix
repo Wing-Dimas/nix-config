@@ -2,7 +2,6 @@
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 
@@ -78,14 +77,12 @@
   # Essential system utilities
   environment.systemPackages = with pkgs; [
     git
-    curl
     wget
     vim
     htop
     btop
     tmux
     openssl
-    rsync
     pciutils
     usbutils
     smartmontools
@@ -93,22 +90,10 @@
     fastfetch
     ripgrep
     jq
-    cloudflared
-    rage
-    inputs.agenix.packages.${pkgs.system}.default
   ];
 
   # SSD trim
   services.fstrim.enable = true;
-
-  # Telegram service failure notifications
-  tg-notify = {
-    enable = true;
-    credentialsFile = config.age.secrets."tg-notify.env".path;
-  };
-
-  # System status greeting (MOTD)
-  misc.motd.enable = true;
 
   # Hook critical services to tg-notify on failure
   systemd.services.adguardhome.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];

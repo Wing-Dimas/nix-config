@@ -8,6 +8,7 @@
     fzf = {
       enable = true;
       enableZshIntegration = true;
+      enableNushellIntegration = false;
       colors = {
         fg = "#D8DEE9";
         bg = "#2E3440";
