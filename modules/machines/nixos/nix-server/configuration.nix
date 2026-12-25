@@ -4,6 +4,7 @@
   imports = [
     (modulesPath + "/installer/scan/not-detected.nix")
     ./homelab.nix
+    ./power-management.nix
   ];
 
   tg-notify.enable = true;
