@@ -252,11 +252,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795181542,
-        "narHash": "sha256-NKG3ZAWJ2g+34BSyrsNDK1mLRHwWuW/v32I6gtRJi5I=",
+        "lastModified": 1795511713,
+        "narHash": "sha256-T/C7WC0T6u+zv7a7KCbkGWwLZKGJJeaUr24J5Zej5E8=",
         "ref": "refs/heads/main",
-        "rev": "9ab3670f689116ebd59999bd33feafc11b561499",
-        "revCount": 2,
+        "rev": "71a7f078ba0cd6ead6f57125395c3a81ec397668",
+        "revCount": 3,
         "type": "git",
         "url": "ssh://git@github.com/Wing-Dimas/nix-private.git"
       },

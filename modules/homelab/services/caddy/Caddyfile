@@ -9,6 +9,9 @@
     @music host music.wingdimas.my.id
     @s3 host s3.wingdimas.my.id *.s3.wingdimas.my.id
     @s3Admin host s3-admin.wingdimas.my.id
+    @qdrant host qdrant.wingdimas.my.id
+    @pihole host pihole.wingdimas.my.id
+    @bkn host bukan.wingdimas.my.id
 
     handle @nineRouter {
         reverse_proxy 127.0.0.1:20128
@@ -40,6 +43,18 @@
 
     handle @s3Admin {
         reverse_proxy 127.0.0.1:3909
+    }
+
+    handle @qdrant {
+        reverse_proxy 127.0.0.1:6333
+    }
+
+    handle @pihole {
+        reverse_proxy 127.0.0.1:3000
+    }
+
+    handle @bkn {
+        reverse_proxy 127.0.0.1:3010
     }
 
     handle {

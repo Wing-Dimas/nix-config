@@ -90,7 +90,7 @@ in
     services = lib.mkOption {
       type = lib.types.attrsOf lib.types.str;
       default = {
-        "adguardhome" = "adguardhome";
+        "pihole-ftl" = "pihole-ftl";
         "caddy" = "caddy";
         "cloudflared" = "cloudflared-tunnel-273dfe14-7a38-4354-9cd5-043a42315047";
         "immich-server" = "immich-server";

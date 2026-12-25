@@ -2,7 +2,6 @@
 let
   # These modules only define configuration; register their settings conditionally.
   profiles = {
-    adguardhome = ./adguardhome;
     caddy = ./caddy;
     postgresql = ./postgresql;
     redis = ./redis;
@@ -18,12 +17,15 @@ in
 
   imports = [
     ./9router
+    ./pihole
+    ./bkn
     ./garage
     ./homepage
     ./immich
     ./jellyfin
     ./navidrome
     ./omniroute
+    ./qdrant
   ];
 
   config = lib.mkMerge (lib.mapAttrsToList (name: path:

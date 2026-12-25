@@ -96,7 +96,7 @@
   services.fstrim.enable = true;
 
   # Hook critical services to tg-notify on failure
-  systemd.services.adguardhome.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];
+  systemd.services.pihole-ftl.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];
   systemd.services.caddy.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];
   systemd.services.navidrome.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];
   systemd.services.postgresql.onFailure = lib.mkIf config.tg-notify.enable [ "tg-notify@%N.service" ];

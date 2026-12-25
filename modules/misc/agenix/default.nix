@@ -57,5 +57,9 @@ in
       file = "${dir}/omniroute.env.age";
       mode = "0400";
     };
+    "qdrant.env" = lib.mkIf config.homelab.services.qdrant.enable {
+      file = "${dir}/qdrant.env.age";
+      mode = "0400";
+    };
   };
 }

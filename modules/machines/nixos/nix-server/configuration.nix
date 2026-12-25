@@ -16,6 +16,25 @@
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
   boot.initrd.availableKernelModules = [ "ehci_pci" "ahci" "xhci_pci" "usbhid" "usb_storage" "sd_mod" "sdhci_pci" ];
   boot.kernelModules = [ "kvm-intel" ];
+  # The headless server does not use the NVIDIA GT 540M or Bluetooth.
+  hardware.bluetooth.enable = false;
+  boot.blacklistedKernelModules = [ "nouveau" "btusb" ];
+
+  systemd.services.disable-dgpu = {
+    description = "Remove unused NVIDIA GT 540M from PCI bus";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "systemd-modules-load.service" ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+    };
+    script = ''
+      dev=/sys/bus/pci/devices/0000:01:00.0
+      if [ -r "$dev/vendor" ] && [ "$(cat "$dev/vendor")" = "0x10de" ]; then
+        echo 1 > "$dev/remove"
+      fi
+    '';
+  };
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/24f303f3-7bad-4444-9f43-24b44f22bb4d";

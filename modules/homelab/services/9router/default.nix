@@ -1,6 +1,28 @@
 { config, lib, ... }:
 {
-  options.homelab.services."9router".enable = lib.mkEnableOption "9Router";
+  options.homelab.services."9router" = {
+    enable = lib.mkEnableOption "9Router";
+    url = lib.mkOption {
+      type = lib.types.str;
+      default = "9router.${config.homelab.baseDomain}";
+    };
+    homepage.name = lib.mkOption {
+      type = lib.types.str;
+      default = "9Router";
+    };
+    homepage.description = lib.mkOption {
+      type = lib.types.str;
+      default = "Router Web Interface";
+    };
+    homepage.icon = lib.mkOption {
+      type = lib.types.str;
+      default = "openwrt.svg";
+    };
+    homepage.category = lib.mkOption {
+      type = lib.types.str;
+      default = "Services";
+    };
+  };
 
   config = lib.mkIf config.homelab.services."9router".enable {
     virtualisation.oci-containers.containers."9router" = {

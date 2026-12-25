@@ -1,9 +1,16 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 {
   imports = [
     inputs.pi.homeModules.default
   ];
+
+  # Modul pi hanya memasang models.json kalau file belum ada, jadi file lama di
+  # ~/.pi/agent menutupi versi baru selamanya. Hapus tiap activation; wrapper pi
+  # memasang ulang dari store saat pertama dijalankan.
+  home.activation.refreshPiModels = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    rm -f "$HOME/.pi/agent/models.json"
+  '';
 
   programs.pi.coding-agent = {
     enable = true;
@@ -12,8 +19,8 @@
     models = ./models.json;
     settings = {
       theme = "nord";
-      defaultProvider = "9router";
-      defaultModel = "ag/gemini-3.8-flash-high";
+      defaultProvider = "omniroute";
+      defaultModel = "ih/cb/deepseek-v4.1-flash";
       hideThinkingBlock = false;
       quietStartup = false;
       packages = [

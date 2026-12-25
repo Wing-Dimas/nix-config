@@ -1,18 +1,18 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "9router": {
-      "baseUrl": "http://127.0.0.1:20128/v1",
+    "omniroute": {
+      "baseUrl": "http://127.0.0.1:20130/v1",
       "api": "openai-completions",
-      "apiKey": "sk-571d79994abc8b6b-9c8n58-5986518c",
+      "apiKey": "sk-353dcd20b4d92841-499ab1-03f19910",
       "models": [
         {
-          "id": "ag/gemini-3.8-flash-high",
-          "name": "GFH-3.8"
+          "id": "ih/cb/deepseek-v4.1-flash",
+          "name": "deepseek-v4.1-flash"
         },
         {
-          "id": "ag/gemini-3.8-flash-low",
-          "name": "GFL-3.8"
+          "id": "antigravity/gemini-3.1-flash-lite",
+          "name": "GFL-3.1"
         }
       ]
     }
